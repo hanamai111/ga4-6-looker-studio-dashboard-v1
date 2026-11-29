@@ -15,7 +15,7 @@ format:
 
 ## Executive summary
 
-The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
+The dashboard includes a dedicated [Landing Pages & Countries page](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/p_v4vl8dvq9d) with two session-volume tables and its own date picker. The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
 
 The historical sample prototype is **submission-ready with documented limitations**. The dashboard is live, with native BigQuery charts and tested combined filtering. The overview defaults to the full historical period. The December dashboard test matched BigQuery. The Canvas assignment lists a November 25, 2026 deadline and requires one team submission. No Canvas submission was made. [Official assignment](https://canvas.cpp.edu/courses/143274/assignments/1551039?module_item_id=5535906).
 
@@ -28,10 +28,10 @@ The historical sample prototype is **submission-ready with documented limitation
 | Two dimension filters | Device category and first-user medium | Overview, screenshot 2 | Mobile, organic and combined results agree with BigQuery. Reset restored baseline | Completed and verified |
 | M1 KPI alignment | Client North Star listed as unavailable. Historical ecommerce scorecards show sessions, purchase events and session purchase rate | Overview | Full-period results agree with BigQuery. Client lead counts require CRM data | Completed with limitation |
 | Calculated field | Session Purchase Rate in the embedded session source | Overview scorecard and device table | Saved formula, Auto aggregation, percentage formatting on scorecard. Matches SQL baseline and combined filters | Completed and verified |
-| Three diagnostic charts | Daily rate trend, device table, first-user medium table. Additional ordered funnel table | Overview and funnel | Verified in Viewer mode. Rates display as percentages on the trend, acquisition table, device table, and funnel | Completed and verified |
+| Driver diagnostics | Daily rate trend, device table, first-user medium table, landing-page and country tables, and ordered funnel | Overview, Landing Pages & Countries, and funnel | Verified in Viewer mode. Rates display as percentages on the trend, acquisition table, device table, and funnel | Completed and verified |
 | Notes panel | Sample notice, acquisition scope, interpretation and qualification requirements | Both pages | Visible in Viewer mode | Completed with limitation |
 | Instructor link | Restricted report with named Viewer | Sharing dialog | Viewer grant verified. Instructor login and chart rendering untested | Completed with limitation |
-| Screenshot tour | Three annotated captures with preserved originals | Screenshot Tour | Revised Viewer captures show the renamed tabs, actual scorecards, and percentage formats | Completed and verified |
+| Screenshot tour | Five annotated captures with preserved originals | Screenshot Tour | Revised Viewer captures show the renamed tabs, actual scorecards, and percentage formats | Completed and verified |
 | QMD, HTML and Pages | Quarto source, standalone HTML and reproducibility files | Appendix | Repository and Pages verified in Chrome | Completed and verified |
 
 ## Tutorial techniques
@@ -53,7 +53,7 @@ The faculty-approved sample pathway is documented in GA4-3 and GA4-5. The upstre
 
 | Source | Grain and role |
 |---|---|
-| `v_session_activity` | One row per observed session. The key hashes the pseudonymous ID and GA session ID. Date is the earliest observed event date, with the first event supplying device and first-user acquisition dimensions. Landing page is the first observed page view's cleaned URL. Overview charts share this source. |
+| `v_session_activity` | One row per observed session. The key hashes the pseudonymous ID and GA session ID. Date is the earliest observed event date, with the first event supplying device and first-user acquisition dimensions. Landing page is the first observed page view's cleaned URL. The overview charts and both breakdown tables share this source. The new page has its own date control. |
 | `v_daily_kpis` | One row per event date. Used in independent BigQuery reconciliation. Daily distinct identifiers cannot be summed to derive full-period unique users. |
 | `v_ecommerce_funnel` | One row per ordered stage. The four rows describe progress across the full observation window and are isolated from overview controls. |
 
@@ -88,6 +88,18 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ![Ordered sample ecommerce funnel](funnel.svg)
 
+### 4. Landing pages and countries over the full window
+
+① The page-level date picker uses the full historical window before selection. ② The top table shows the first observed page view per session and retains the null row. ③ The bottom table shows country on the first observed session event. It describes sample traffic and supports a future design for geographic diagnostics.
+
+![Full-period landing-page and country tables](breakdowns.svg)
+
+### 5. December landing pages and countries
+
+① Both tables respond to the page-level December date selection. ② The leading storefront landing page drops from 88,680 to 30,217 sessions. ③ United States sessions drop from 158,155 to 58,390. Reset restores the full window. The overview device and acquisition controls are scoped to the overview.
+
+![Landing-page and country breakdowns for December 2020](breakdowns-december.svg)
+
 ## BigQuery reconciliation
 
 | Test | BigQuery result | Dashboard observation |
@@ -104,7 +116,23 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 | Organic | 122,841 sessions, 1,347 purchasing sessions, 1.0965% | 122,841 sessions and 1.10% |
 | Mobile and organic | 49,050 sessions, 580 purchasing sessions, 1.1825% | Scorecards show 49,050 and 1.18% |
 | Ordered funnel | 61,252 → 12,052 → 4,909 → 2,833 | All four counts and step rates shown |
-| Missing landing pages | 26,446 sessions | Source quality check in SQL. The dashboard focuses on date, device, and first-user acquisition. |
+| Missing landing pages | 26,446 sessions | Source quality check in SQL. The landing-page table retains the null row. |
+
+### Landing-page and country reconciliation
+
+Each row counts observed sessions using the session mart's unique key grain. The first observed page location is retained as stored in the mart, so the two storefront hostname variants remain separate. Country uses the first observed event's country label. The BigQuery totals across all labels were 360,129 sessions per dimension for the full window and 133,351 for December. The table below shows the matched Viewer results. The SQL uses `(missing)` for null landing pages, displayed as `null` in the report.
+
+| Segment | Full window | December 2020 |
+|---|---:|---:|
+| Storefront home on shop.googlemerchandisestore.com | 88,680 | 30,217 |
+| Apparel on shop.googlemerchandisestore.com | 39,233 | 17,314 |
+| Home on googlemerchandisestore.com | 38,327 | 13,574 |
+| Missing landing page | 26,446 | 9,420 |
+| United States | 158,155 | 58,390 |
+| India | 33,769 | 12,511 |
+| Canada | 26,824 | 10,069 |
+
+BigQuery also returned 2,882 full-period sessions and 1,109 December sessions with country `(not set)`. These are SQL checks outside the visible top rows. Country values describe historical merchandise store traffic. The report uses volume-only tables for these two diagnostics.
 
 ## Client migration and readiness
 

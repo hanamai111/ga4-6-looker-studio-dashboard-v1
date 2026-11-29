@@ -40,3 +40,29 @@ SELECT
    FROM sessions) AS session_totals,
   (SELECT ARRAY_AGG(g ORDER BY scope) FROM validation_groups AS g) AS filter_tests,
   (SELECT ARRAY_AGG(f ORDER BY stage_order) FROM funnel AS f) AS funnel;
+
+-- Landing page and country validation using the same session grain.
+-- Check the three leading labels and retain missing or obfuscated labels.
+WITH segments AS (
+  SELECT population, dimension, label, COUNT(*) AS sessions
+  FROM `our-truth-494618-b1.ga4_sample_mart_v1.v_session_activity`
+  CROSS JOIN UNNEST([
+    STRUCT('Landing page' AS dimension, COALESCE(landing_page, '(missing)') AS label),
+    STRUCT('Country' AS dimension, COALESCE(country, '(missing)') AS label)
+  ])
+  CROSS JOIN UNNEST(IF(
+    session_date BETWEEN DATE '2020-12-01' AND DATE '2020-12-31',
+    ['Full', 'December'], ['Full']
+  )) AS population
+  GROUP BY 1, 2, 3
+),
+ranked AS (
+  SELECT *,
+    ROW_NUMBER() OVER (PARTITION BY population, dimension ORDER BY sessions DESC, label) AS rank,
+    SUM(sessions) OVER (PARTITION BY population, dimension) AS scoped_total
+  FROM segments
+)
+SELECT * EXCEPT(rank)
+FROM ranked
+WHERE rank <= 3 OR label IN ('(missing)', '(not set)')
+ORDER BY population, dimension, rank;
