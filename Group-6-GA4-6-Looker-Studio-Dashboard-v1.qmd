@@ -1,0 +1,110 @@
+---
+title: "GA4-6 — Milestone 6: Looker Studio Dashboard v1"
+subtitle: "MSDM CEP Group 6 — PhD Orthodontics"
+author: [Han Mai, Xueying Luo, Yujia Luo, Pei Yun Chuang, Willy Su]
+date: 2026-11-28
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+    code-copy: true
+---
+
+## Executive summary
+
+The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
+
+This milestone is **partially completed**. The dashboard is live, with native BigQuery charts and tested combined filtering. The overview defaults to the full historical period. The December dashboard test matched BigQuery. The Canvas assignment lists a November 25, 2026 deadline and requires one team submission. No Canvas submission was made. [Official assignment](https://canvas.cpp.edu/courses/143274/assignments/1551039?module_item_id=5535906).
+
+## Dashboard requirements checklist
+
+| Requirement | Implementation | Evidence or dashboard location | Verification result | Status |
+|---|---|---|---|---|
+| Analytics Mart v1 | Native BigQuery connection to the session and funnel views | Overview and funnel | Chart values rendered from both views. Daily mart queried in BigQuery | Completed with limitation |
+| Date range control | Overview picker targeting session date. Fixed default runs from November 1, 2020 through January 31, 2021 | Overview | Full and December-only results match BigQuery | Completed and verified |
+| Two dimension filters | Device category and first-user medium | Overview, screenshot 2 | Combined mobile and organic yielded 49,050 sessions and 1.18%. Reset restored baseline | Completed with limitation |
+| M1 KPI alignment | Client North Star listed as unavailable. Historical ecommerce scorecards show sessions, purchase events and session purchase rate | Overview | Full-period results agree with BigQuery. Client lead counts require CRM data | Completed with limitation |
+| Calculated field | Session Purchase Rate in the embedded session source | Overview scorecard and device table | Saved formula, Auto aggregation, percentage formatting on scorecard. Matches SQL baseline and combined filters | Completed and verified |
+| Three diagnostic charts | Daily rate trend, device table, first-user medium table. Additional ordered funnel table | Overview and funnel | Rendered in Viewer mode. Acquisition table and trend display ratios as decimals | Completed with limitation |
+| Notes panel | Sample notice, acquisition scope, interpretation and qualification requirements | Both pages | Visible in Viewer mode | Completed with limitation |
+| Instructor link | Restricted report with named Viewer | Sharing dialog | Viewer grant verified. Instructor login and chart rendering untested | Completed with limitation |
+| Screenshot tour | Three annotated captures with preserved originals | Screenshot Tour | Actual dashboard states | Completed with limitation |
+| QMD, HTML and Pages | Quarto source, standalone HTML and reproducibility files | Appendix | Repository created. Publication links are in the Appendix | Partially completed |
+
+## Tutorial techniques
+
+The Canvas overview, YouTube description, chapter markers and campaign-filter transcript passage were inspected. The review covered the source workflow, freeform layouts, scorecards, time series, acquisition tables and report controls as described in the course overview. Full playback and segment-by-segment video review are pending. The video description gives the actual expression as `^\\(.+\\)$`. The transcript around 16:51–17:38 explains that it matches values enclosed in literal parentheses for the example exclusion filter. The expression `^$` matches empty strings. The prototype applies neither expression. The freeform canvas uses a desktop layout with separate source grains and a dedicated full-window funnel page. [Canvas Step 2](https://canvas.cpp.edu/courses/143274/pages/step-2-looker-studio-tutorial-build-dashboards-and-reports-step-by-step?module_item_id=5535903) · [Assigned video](https://www.youtube.com/watch?v=1CXgd4pm1dA).
+
+## Provenance and KPI logic
+
+The faculty-approved sample pathway is documented in GA4-3 and GA4-5. The upstream Google Merchandise Store export supplies 92 recorded dates. The non-client project is `our-truth-494618-b1`, dataset `ga4_sample_mart_v1` in US. BigQuery Explorer showed the three saved views and January 20, 2027 expiration dates. The session source is embedded with owner credentials and 12-hour data freshness. Data is historical. [GA4-3](https://hanamai111.github.io/ga4-3-bigquery-first-five-queries/) · [GA4-5](https://hanamai111.github.io/ga4-5-analytics-mart-v1/) · [Official sample documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset).
+
+| Source | Grain and role |
+|---|---|
+| `v_session_activity` | One row per observed session. The key hashes the pseudonymous ID and GA session ID. Date is the earliest observed event date, with the first event supplying device and first-user acquisition dimensions. Landing page is the first observed page view's cleaned URL. Overview charts share this source. |
+| `v_daily_kpis` | One row per event date. Used in independent BigQuery reconciliation. Daily distinct identifiers cannot be summed to derive full-period unique users. |
+| `v_ecommerce_funnel` | One row per ordered stage. The four rows describe progress across the full observation window and are isolated from overview controls. |
+
+| KPI | Definition and use |
+|---|---|
+| Qualified Consultation Leads | Deduplicated inquiries meeting client-approved qualifications. Requires lead-status records. Value unavailable in the sample. |
+| Confirmed Consultation Inquiries | Interim client KPI. Successful consultation requests, deduplicated. Future session inquiry rate divides sessions with a confirmed inquiry by all eligible sessions. |
+| Observed sessions | Record Count from the unique session grain. The SQL audit confirmed 360,129 distinct session keys. |
+| Sample purchase events | Sum of `purchase_events`. Multiple purchase events can occur within one session. |
+| Sample session purchase rate | `SUM(CASE WHEN purchase_events > 0 THEN 1 ELSE 0 END) / NULLIF(COUNT_DISTINCT(session_key), 0)`. Auto aggregation computes the ratio at each chart's filtered grain. A zero denominator yields a missing rate. |
+| Ordered funnel | Each successive event must follow its predecessor for the same pseudonymous identifier. Results can span sessions and products. Step progression divides the current stage by its predecessor. Overall completion divides final-stage IDs by entrants. |
+
+Milestone 1 supports acquisition diagnostics by channel, source and medium, campaign, landing page and device. Engagement uses engaged sessions, approved service-page views and consultation CTA clicks. Conversion reporting includes confirmed inquiries and same-session, same-form completion. The sample uses first-user attribution dimensions and obfuscated values. Management should view differences as leads for investigation. GA4 UI Active Users and BigQuery pseudonymous identifiers have different definitions. [Milestone 1 blueprint](https://hanamai111.github.io/ga4-analytics-blueprint-phd-orthodontics/ga4-1-analytics-blueprint.html).
+
+## Screenshot tour
+
+### 1. Overview and diagnostic charts
+
+① Start with the date and dimension controls. ② Read the session count, sample purchase rate and purchase-event count together. ③ Use the time series and device and acquisition breakdowns to identify patterns for follow-up. The sample provides no Qualified Consultation Leads.
+
+![Overview of the historical sample dashboard](overview.svg)
+
+### 2. Combined device and acquisition selection
+
+① Select mobile and organic in the overview controls. ② The scorecards use the selected session population. The filtered count is 49,050 with a 1.18% purchase rate. The acquisition dimension describes first-user medium. Use Reset in the report header to restore the full population.
+
+![Mobile and organic selection](mobile-organic.svg)
+
+### 3. Full-window ordered funnel
+
+① Read stages from product view through purchase. ② Compare step rates to locate the largest loss. The view-to-cart drop-off was 80.32%. ③ Overall completion was 4.63%. The fixed funnel demonstrates sequencing across the window. A client funnel would require validated consultation form events and qualification records.
+
+![Ordered sample ecommerce funnel](funnel.svg)
+
+## BigQuery reconciliation
+
+| Test | BigQuery result | Dashboard observation |
+|---|---:|---|
+| Covered dates | 92, Nov 1 to Jan 31 | Full historical data renders with the fixed default |
+| Full-period events | 4,295,584 | SQL reconciliation across daily and session views |
+| Full-period page views | 1,350,428 | SQL reconciliation across daily and session views |
+| Full-period observed sessions | 360,129 | 360,129 |
+| Full-period purchase events | 5,692 | 5,692 |
+| Full-period purchasing sessions | 4,848 | Numerator of calculated rate |
+| Full-period session purchase rate | 1.346184% | 1.35% |
+| December only | 133,351 sessions, 2,115 purchasing sessions, 1.5860% | 133,351 sessions and 1.59% |
+| Mobile | 143,185 sessions, 1,995 purchasing sessions, 1.3933% | Device table shows 143,185 and 1.39% |
+| Organic | 122,841 sessions, 1,347 purchasing sessions, 1.0965% | Independent dashboard test pending |
+| Mobile and organic | 49,050 sessions, 580 purchasing sessions, 1.1825% | Scorecards show 49,050 and 1.18% |
+| Ordered funnel | 61,252 → 12,052 → 4,909 → 2,833 | All four counts and step rates shown |
+| Missing landing pages | 26,446 sessions | SQL finding. Landing-page diagnostic pending |
+
+## Client migration and readiness
+
+Verify the client export and reconcile it to GA4 with documented definitions. Validate successful requests using an approved consultation event and form identifier. Deduplicate and connect qualified outcomes through approved CRM records. Build device and landing-page diagnostics and verify acquisition attribution before comparing campaign efficiency. Use city and region for approximate traffic diagnostics and approved CRM fields for service-area and qualification reporting. A production rollout still depends on export and inquiry tracking readiness. [CEP team report](https://sheilaaa0312.github.io/Group-6-PhD-Orthodontics/cep-group-6-report.html) · [CEP 11 Readiness Summary](https://hanamai111.github.io/cep11-data-preparation-phd-orthodontics/) · [M07 study note](https://hanamai111.github.io/m07-bigquery-looker-studio/).
+
+## Appendix
+
+- [Interactive Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG)
+- [Analytics Mart definitions](https://github.com/hanamai111/ga4-5-analytics-mart-v1/blob/main/mart-views.sql)
+- [Analytics Mart validation](https://github.com/hanamai111/ga4-5-analytics-mart-v1/blob/main/validation.sql)
+- [Dashboard validation SQL](dashboard-validation.sql)
+- [GitHub repository](https://github.com/hanamai111/ga4-6-looker-studio-dashboard-v1)
