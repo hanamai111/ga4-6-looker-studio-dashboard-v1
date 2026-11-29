@@ -17,7 +17,7 @@ format:
 
 The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
 
-This milestone is **partially completed**. The dashboard is live, with native BigQuery charts and tested combined filtering. The overview defaults to the full historical period. The December dashboard test matched BigQuery. The Canvas assignment lists a November 25, 2026 deadline and requires one team submission. No Canvas submission was made. [Official assignment](https://canvas.cpp.edu/courses/143274/assignments/1551039?module_item_id=5535906).
+The historical sample prototype is **submission-ready with documented limitations**. The dashboard is live, with native BigQuery charts and tested combined filtering. The overview defaults to the full historical period. The December dashboard test matched BigQuery. The Canvas assignment lists a November 25, 2026 deadline and requires one team submission. No Canvas submission was made. [Official assignment](https://canvas.cpp.edu/courses/143274/assignments/1551039?module_item_id=5535906).
 
 ## Dashboard requirements checklist
 
@@ -28,15 +28,24 @@ This milestone is **partially completed**. The dashboard is live, with native Bi
 | Two dimension filters | Device category and first-user medium | Overview, screenshot 2 | Mobile, organic and combined results agree with BigQuery. Reset restored baseline | Completed and verified |
 | M1 KPI alignment | Client North Star listed as unavailable. Historical ecommerce scorecards show sessions, purchase events and session purchase rate | Overview | Full-period results agree with BigQuery. Client lead counts require CRM data | Completed with limitation |
 | Calculated field | Session Purchase Rate in the embedded session source | Overview scorecard and device table | Saved formula, Auto aggregation, percentage formatting on scorecard. Matches SQL baseline and combined filters | Completed and verified |
-| Three diagnostic charts | Daily rate trend, device table, first-user medium table. Additional ordered funnel table | Overview and funnel | Rendered in Viewer mode. Acquisition table and trend display ratios as decimals | Completed with limitation |
+| Three diagnostic charts | Daily rate trend, device table, first-user medium table. Additional ordered funnel table | Overview and funnel | Verified in Viewer mode. Rates display as percentages on the trend, acquisition table, device table, and funnel | Completed and verified |
 | Notes panel | Sample notice, acquisition scope, interpretation and qualification requirements | Both pages | Visible in Viewer mode | Completed with limitation |
 | Instructor link | Restricted report with named Viewer | Sharing dialog | Viewer grant verified. Instructor login and chart rendering untested | Completed with limitation |
-| Screenshot tour | Three annotated captures with preserved originals | Screenshot Tour | Actual dashboard states | Completed with limitation |
+| Screenshot tour | Three annotated captures with preserved originals | Screenshot Tour | Revised Viewer captures show the renamed tabs, actual scorecards, and percentage formats | Completed and verified |
 | QMD, HTML and Pages | Quarto source, standalone HTML and reproducibility files | Appendix | Repository and Pages verified in Chrome | Completed and verified |
 
 ## Tutorial techniques
 
-The Canvas overview, YouTube description, chapter markers and campaign-filter transcript passage were inspected. The review covered the source workflow, freeform layouts, scorecards, time series, acquisition tables and report controls as described in the course overview. Full playback and segment-by-segment video review are pending. The video description gives the actual expression as `^\\(.+\\)$`. The transcript around 16:51–17:38 explains that it matches values enclosed in literal parentheses for the example exclusion filter. The expression `^$` matches empty strings. The prototype applies neither expression. The freeform canvas uses a desktop layout with separate source grains and a dedicated full-window funnel page. [Canvas Step 2](https://canvas.cpp.edu/courses/143274/pages/step-2-looker-studio-tutorial-build-dashboards-and-reports-step-by-step?module_item_id=5535903) · [Assigned video](https://www.youtube.com/watch?v=1CXgd4pm1dA).
+I reviewed the Canvas overview, video description, chapter markers, and transcript, and inspected the video at approximately 7:38, 10:08, and 21:26. This was a targeted review of the assigned 23:06 tutorial.
+
+| Portion | Technique reviewed | Dashboard application |
+|---|---|---|
+| 0:52–4:50 | Source selection and freeform versus responsive canvases | Native BigQuery views and a freeform desktop layout |
+| 7:08–11:42 | Scorecards, time series, and a dimension breakdown | Three scorecards, a daily purchase-rate trend, and device and first-user medium tables |
+| 14:33–17:38 | Chart filters and campaign exclusions | Selectable device and first-user medium controls preserve the sample's acquisition definition |
+| 20:55–22:20 | Renaming fields, configuring a date control, and theme options | Executive chart labels, percentage formats, and a fixed historical window |
+
+The tutorial's campaign expression `^\(.+\)$` matches nonempty values surrounded by parentheses. The separate expression `^$` matches an empty string. The dashboard uses neither expression. [Canvas Step 2](https://canvas.cpp.edu/courses/143274/pages/step-2-looker-studio-tutorial-build-dashboards-and-reports-step-by-step?module_item_id=5535903) · [Assigned video](https://www.youtube.com/watch?v=1CXgd4pm1dA).
 
 ## Provenance and KPI logic
 
@@ -63,7 +72,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ### 1. Overview and diagnostic charts
 
-① Start with the date and dimension controls. ② Read the session count, sample purchase rate and purchase-event count together. ③ Use the time series and device and acquisition breakdowns to identify patterns for follow-up. The sample provides no Qualified Consultation Leads.
+① Open **Executive Overview** and start with the date and dimension controls. ② Read the session count, sample purchase rate and purchase-event count together. ③ Use the time series and device and acquisition breakdowns to identify patterns for follow-up. The sample provides no Qualified Consultation Leads.
 
 ![Overview of the historical sample dashboard](overview.svg)
 
@@ -75,7 +84,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ### 3. Full-window ordered funnel
 
-① Read stages from product view through purchase. ② Compare step rates to locate the largest loss. The view-to-cart drop-off was 80.32%. ③ Overall completion was 4.63%. The fixed funnel demonstrates sequencing across the window. A client funnel would require validated consultation form events and qualification records.
+① Open **Ordered Ecommerce Funnel** and read stages from product view through purchase. ② Compare step rates to locate the largest loss. The view-to-cart drop-off was 80.32%. ③ Overall completion was 4.63%. The fixed funnel demonstrates sequencing across the window. A client funnel would require validated consultation form events and qualification records.
 
 ![Ordered sample ecommerce funnel](funnel.svg)
 
@@ -95,7 +104,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 | Organic | 122,841 sessions, 1,347 purchasing sessions, 1.0965% | 122,841 sessions and 1.10% |
 | Mobile and organic | 49,050 sessions, 580 purchasing sessions, 1.1825% | Scorecards show 49,050 and 1.18% |
 | Ordered funnel | 61,252 → 12,052 → 4,909 → 2,833 | All four counts and step rates shown |
-| Missing landing pages | 26,446 sessions | SQL finding. Landing-page diagnostic pending |
+| Missing landing pages | 26,446 sessions | Source quality check in SQL. The dashboard focuses on date, device, and first-user acquisition. |
 
 ## Client migration and readiness
 
@@ -106,6 +115,6 @@ Verify the client export and reconcile it to GA4 with documented definitions. Va
 - [Interactive Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG)
 - [Analytics Mart definitions](https://github.com/hanamai111/ga4-5-analytics-mart-v1/blob/main/mart-views.sql)
 - [Analytics Mart validation](https://github.com/hanamai111/ga4-5-analytics-mart-v1/blob/main/validation.sql)
-- [Dashboard validation SQL](dashboard-validation.sql)
+- [Dashboard validation SQL](https://github.com/hanamai111/ga4-6-looker-studio-dashboard-v1/blob/main/dashboard-validation.sql)
 - [GitHub repository](https://github.com/hanamai111/ga4-6-looker-studio-dashboard-v1)
 - [Published GitHub Pages report](https://hanamai111.github.io/ga4-6-looker-studio-dashboard-v1/)
