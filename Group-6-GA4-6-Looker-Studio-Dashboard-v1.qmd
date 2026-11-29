@@ -15,7 +15,7 @@ format:
 
 ## Executive summary
 
-The dashboard includes a dedicated [Landing Pages & Countries page](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/p_v4vl8dvq9d) with two session-volume tables and its own date picker. The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
+The dashboard includes a dedicated [Landing Pages & Countries page](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/p_v4vl8dvq9d) with observed sessions, purchasing sessions, and session purchase rate in both tables and its own date picker. The interactive prototype shows how management could monitor website activity and conversion, investigate device and acquisition patterns, and locate the largest loss in an ordered funnel. It uses the Google Merchandise Store historical GA4 sample from November 1, 2020 through January 31, 2021. The dashboard is accessible through restricted sharing. Dr. Jae Min Jung is listed as a Viewer. Chart rendering was checked in the owner's Viewer mode. Access from the instructor's own account remains untested. [Open the Data Studio dashboard](https://datastudio.google.com/u/0/reporting/ee86ac89-66f3-4253-9cf6-12987c7469c1/page/GfaEG).
 
 The historical sample prototype is **submission-ready with documented limitations**. The dashboard is live, with native BigQuery charts and tested combined filtering. The overview defaults to the full historical period. The December dashboard test matched BigQuery. The Canvas assignment lists a November 25, 2026 deadline and requires one team submission. No Canvas submission was made. [Official assignment](https://canvas.cpp.edu/courses/143274/assignments/1551039?module_item_id=5535906).
 
@@ -90,13 +90,13 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ### 4. Landing pages and countries over the full window
 
-① The page-level date picker uses the full historical window before selection. ② The top table shows the first observed page view per session and retains the null row. ③ The bottom table shows country on the first observed session event. It describes sample traffic and supports a future design for geographic diagnostics.
+① The page-level date picker uses the full historical window before selection. ② The top table groups sessions by their first observed page view and retains the null row. Both tables show purchasing sessions and a weighted purchase rate. ③ The bottom table shows country on the first observed session event. It describes sample traffic and supports a future design for geographic diagnostics.
 
 ![Full-period landing-page and country tables](breakdowns.svg)
 
 ### 5. December landing pages and countries
 
-① Both tables respond to the page-level December date selection. ② The leading storefront landing page drops from 88,680 to 30,217 sessions. ③ United States sessions drop from 158,155 to 58,390. Reset restores the full window. The overview device and acquisition controls are scoped to the overview.
+① Both tables respond to the page-level December date selection. ② The leading storefront landing page drops from 88,680 to 30,217 sessions. ③ United States sessions drop from 158,155 to 58,390 and the purchase rate moves from 1.34% to 1.57%. Reset restores the full window. The overview device and acquisition controls are scoped to the overview.
 
 ![Landing-page and country breakdowns for December 2020](breakdowns-december.svg)
 
@@ -132,7 +132,22 @@ Each row counts observed sessions using the session mart's unique key grain. The
 | India | 33,769 | 12,511 |
 | Canada | 26,824 | 10,069 |
 
-BigQuery also returned 2,882 full-period sessions and 1,109 December sessions with country `(not set)`. These are SQL checks outside the visible top rows. Country values describe historical merchandise store traffic. The report uses volume-only tables for these two diagnostics.
+BigQuery also returned 2,882 full-period sessions and 1,109 December sessions with country `(not set)`. These are SQL checks outside the visible top rows. Country values describe historical merchandise store traffic. Both tables show purchasing sessions and session purchase rate alongside observed sessions.
+
+### Breakdown conversion checks
+
+**Purchasing Sessions** uses the Data Studio calculation `SUM(CASE WHEN purchase_events > 0 THEN 1 ELSE 0 END)`. Each session contributes at most one count even if it contains multiple purchase events. **Session Purchase Rate** divides purchasing sessions by distinct session keys within the displayed segment and date range. BigQuery independently used `COUNTIF(has_purchase)` and `SAFE_DIVIDE(COUNTIF(has_purchase), COUNT(*))` at the verified unique session grain. Rates below are rounded to two decimal places.
+
+| Segment | Full purchasing sessions | Full purchase rate | Dec. purchasing sessions | Dec. purchase rate |
+|---|---:|---:|---:|---:|
+| Storefront home on shop.googlemerchandisestore.com | 2,355 | 2.66% | 1,003 | 3.32% |
+| Apparel on shop.googlemerchandisestore.com | 136 | 0.35% | 58 | 0.33% |
+| Home on googlemerchandisestore.com | 202 | 0.53% | 89 | 0.66% |
+| United States | 2,117 | 1.34% | 915 | 1.57% |
+| India | 449 | 1.33% | 227 | 1.81% |
+| Canada | 390 | 1.45% | 158 | 1.57% |
+
+Selected Viewer rows matched the SQL. The full-period null landing-page row displays one purchasing session and `+0%` because its positive rate is below 0.01%. The December null row shows zero purchasing sessions and 0%. Metrics describe the historical ecommerce sample.
 
 ## Client migration and readiness
 
