@@ -90,7 +90,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ### 4. Landing pages and countries over the full window
 
-① The page-level date picker uses the full historical window before selection. ② The top table groups sessions by their first observed page view and retains the null row. Both tables show purchasing sessions and a weighted purchase rate. Long landing-page URLs wrap within their cells. The full Purchasing Sessions and Session Purchase Rate headers remain visible in both tables. ③ The bottom table shows country on the first observed session event. It describes sample traffic and supports a future design for geographic diagnostics.
+① The page-level date picker defaults to November 1, 2020 through January 31, 2021 and displays both dates. ② The top table groups sessions by their first observed page view and retains the null row. Both tables show purchasing sessions and a weighted purchase rate. Long landing-page URLs wrap within their cells. The full Purchasing Sessions and Session Purchase Rate headers remain visible in both tables. ③ The bottom table shows country on the first observed session event. It describes sample traffic and supports a future design for geographic diagnostics.
 
 ![Full-period landing-page and country tables](breakdowns.svg)
 
