@@ -70,6 +70,8 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ## Screenshot tour
 
+The executive overview aligns three equally sized scorecards and uses readable device and first-user acquisition labels. The funnel uses a teal header and a wider step-rate column. Its display labels map Product View, Add to Cart, Begin Checkout, and Purchase to the existing event stages. Ordered Users is the display label for the existing sequential pseudonymous-user count. The funnel stays fixed to the full observation window.
+
 ### 1. Overview and diagnostic charts
 
 ① Open **Executive Overview** and start with the date and dimension controls. ② Read the session count, sample purchase rate and purchase-event count together. ③ Use the time series and device and acquisition breakdowns to identify patterns for follow-up. The sample provides no Qualified Consultation Leads.
