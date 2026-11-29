@@ -98,7 +98,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 
 ① Both tables respond to the page-level December date selection. ② The leading storefront landing page drops from 88,680 to 30,217 sessions. ③ United States sessions drop from 158,155 to 58,390 and the purchase rate moves from 1.34% to 1.57%. Reset restores the full window. The overview device and acquisition controls are scoped to the overview.
 
-![Landing-page and country breakdowns for December 2020](breakdowns-december.svg)
+![December 2020 Viewer capture showing wrapped landing-page URLs and all conversion headers](breakdowns-december.svg)
 
 ## BigQuery reconciliation
 
