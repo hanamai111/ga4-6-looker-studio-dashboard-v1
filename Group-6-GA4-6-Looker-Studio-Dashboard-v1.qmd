@@ -25,14 +25,14 @@ This milestone is **partially completed**. The dashboard is live, with native Bi
 |---|---|---|---|---|
 | Analytics Mart v1 | Native BigQuery connection to the session and funnel views | Overview and funnel | Chart values rendered from both views. Daily mart queried in BigQuery | Completed with limitation |
 | Date range control | Overview picker targeting session date. Fixed default runs from November 1, 2020 through January 31, 2021 | Overview | Full and December-only results match BigQuery | Completed and verified |
-| Two dimension filters | Device category and first-user medium | Overview, screenshot 2 | Combined mobile and organic yielded 49,050 sessions and 1.18%. Reset restored baseline | Completed with limitation |
+| Two dimension filters | Device category and first-user medium | Overview, screenshot 2 | Mobile, organic and combined results agree with BigQuery. Reset restored baseline | Completed and verified |
 | M1 KPI alignment | Client North Star listed as unavailable. Historical ecommerce scorecards show sessions, purchase events and session purchase rate | Overview | Full-period results agree with BigQuery. Client lead counts require CRM data | Completed with limitation |
 | Calculated field | Session Purchase Rate in the embedded session source | Overview scorecard and device table | Saved formula, Auto aggregation, percentage formatting on scorecard. Matches SQL baseline and combined filters | Completed and verified |
 | Three diagnostic charts | Daily rate trend, device table, first-user medium table. Additional ordered funnel table | Overview and funnel | Rendered in Viewer mode. Acquisition table and trend display ratios as decimals | Completed with limitation |
 | Notes panel | Sample notice, acquisition scope, interpretation and qualification requirements | Both pages | Visible in Viewer mode | Completed with limitation |
 | Instructor link | Restricted report with named Viewer | Sharing dialog | Viewer grant verified. Instructor login and chart rendering untested | Completed with limitation |
 | Screenshot tour | Three annotated captures with preserved originals | Screenshot Tour | Actual dashboard states | Completed with limitation |
-| QMD, HTML and Pages | Quarto source, standalone HTML and reproducibility files | Appendix | Repository created. Publication links are in the Appendix | Partially completed |
+| QMD, HTML and Pages | Quarto source, standalone HTML and reproducibility files | Appendix | Repository and Pages verified in Chrome | Completed and verified |
 
 ## Tutorial techniques
 
@@ -92,7 +92,7 @@ Milestone 1 supports acquisition diagnostics by channel, source and medium, camp
 | Full-period session purchase rate | 1.346184% | 1.35% |
 | December only | 133,351 sessions, 2,115 purchasing sessions, 1.5860% | 133,351 sessions and 1.59% |
 | Mobile | 143,185 sessions, 1,995 purchasing sessions, 1.3933% | Device table shows 143,185 and 1.39% |
-| Organic | 122,841 sessions, 1,347 purchasing sessions, 1.0965% | Independent dashboard test pending |
+| Organic | 122,841 sessions, 1,347 purchasing sessions, 1.0965% | 122,841 sessions and 1.10% |
 | Mobile and organic | 49,050 sessions, 580 purchasing sessions, 1.1825% | Scorecards show 49,050 and 1.18% |
 | Ordered funnel | 61,252 → 12,052 → 4,909 → 2,833 | All four counts and step rates shown |
 | Missing landing pages | 26,446 sessions | SQL finding. Landing-page diagnostic pending |
@@ -108,3 +108,4 @@ Verify the client export and reconcile it to GA4 with documented definitions. Va
 - [Analytics Mart validation](https://github.com/hanamai111/ga4-5-analytics-mart-v1/blob/main/validation.sql)
 - [Dashboard validation SQL](dashboard-validation.sql)
 - [GitHub repository](https://github.com/hanamai111/ga4-6-looker-studio-dashboard-v1)
+- [Published GitHub Pages report](https://hanamai111.github.io/ga4-6-looker-studio-dashboard-v1/)
